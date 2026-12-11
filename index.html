@@ -1,0 +1,89 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToDo & Health Check</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <img class="app-icon" src="image/todo.svg" alt="ToDoアイコン">
+      <div>
+        <h1>My ToDo</h1>
+        <p class="subtitle">毎日の予定と健康をチェックしよう</p>
+      </div>
+    </header>
+
+    <!-- ToDoリスト -->
+    <section class="todo-section" aria-labelledby="todo-heading">
+      <h2 id="todo-heading">今日のToDo</h2>
+
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input">やることを入力</label>
+        <div class="form-row">
+          <input
+            id="todo-input"
+            type="text"
+            maxlength="100"
+            placeholder="例：宿題をする"
+            required
+          >
+          <button type="submit" class="add-button">追加</button>
+        </div>
+      </form>
+
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-message" class="empty-message">
+        ToDoはありません。
+      </p>
+    </section>
+
+    <!-- 健康チェック -->
+    <section class="health-section" aria-labelledby="health-heading">
+      <div class="health-title">
+        <div>
+          <h2 id="health-heading">Health Check</h2>
+          <p>今日の生活を振り返ってみよう！</p>
+        </div>
+        <span class="health-icon" aria-hidden="true">🌿</span>
+      </div>
+
+      <div id="health-quiz">
+        <div class="progress-area">
+          <span id="question-count">質問 1 / 4</span>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <h3 id="question-text"></h3>
+        <div id="answer-options" class="answer-options"></div>
+      </div>
+
+      <div id="health-result" class="health-result" hidden>
+        <h3>チェック結果</h3>
+        <p id="result-title" class="result-title"></p>
+        <p id="result-message"></p>
+        <ul id="result-advice"></ul>
+        <button type="button" id="restart-button" class="restart-button">
+          もう一度チェックする
+        </button>
+      </div>
+
+      <p class="health-note">
+        ※このチェックは健康状態を診断するものではありません。
+        日々の生活を振り返るための目安です。
+      </p>
+    </section>
+
+    <footer>
+      ToDoのデータはこのブラウザに保存されます。
+    </footer>
+  </main>
+</body>
+</html>
+
